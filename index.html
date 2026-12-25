@@ -1,77 +1,130 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8">
+<html lang="ru">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>API Key</title>
+<meta name="theme-color" content="#0f1b30">
+<title>New Year REST API v2027</title>
 <style>
-:root{box-sizing:border-box;color-scheme:dark;background:#0f1b30;--bg:#0f1b30;--fg:#e8eefb;--card:#172742;--ok:#58d6a4;--warn:#f2bd55;--err:#ff7b8f;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
-.flake{position:fixed;top:-2rem;color:#fff;pointer-events:none;animation:fall linear infinite}
+:root{
+  box-sizing:border-box;color-scheme:dark;background:#0f1b30;
+  --bg:#0f1b30;--fg:#e8eefb;--card:#172742;
+  --ok:#58d6a4;--info:#75baff;--client:#f2bd55;--server:#ff7b8f;
+  padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)
+}
+*,*:before,*:after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.5 system-ui,-apple-system,sans-serif}
+main{width:min(100%,32rem);margin:auto;padding:clamp(1.25rem,5vw,2rem) 1.25rem 2rem}
+.brand{font:700 .82rem/1.3 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.11em;color:#9eb2d1;text-align:center;margin:0 0 .35rem}
+.brand span{color:var(--ok)}
+.endpoint{text-align:center;color:#aabbd5;font:500 .9rem ui-monospace,SFMono-Regular,Menlo,monospace;margin:.3rem 0 1.25rem}
+#pic{font-size:clamp(5rem,24vw,7rem);line-height:1.2;text-align:center;margin:.15rem 0}
+#code{font:800 clamp(5rem,28vw,8rem)/1 ui-monospace,SFMono-Regular,Menlo,monospace;text-align:center;margin:.35rem 0 0;letter-spacing:-.06em}
+h1{font-size:1.4rem;line-height:1.25;text-align:center;margin:.35rem 0 1rem}
+.request{font: .72rem ui-monospace,SFMono-Regular,Menlo,monospace;color:#8398b8;text-align:center;margin:0 0 .65rem;overflow-wrap:anywhere}
+pre{background:var(--card);border:1px solid #263b5c;padding:1rem;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere;font: .88rem/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;min-height:7rem;margin:0 0 1rem}
+button{width:100%;padding:1rem;font:650 1rem system-ui,sans-serif;border:0;border-radius:10px;background:var(--fg);color:var(--bg);cursor:pointer;touch-action:manipulation}
+button:active{transform:scale(.99)}
+button:focus-visible{outline:3px solid var(--client);outline-offset:3px}
+.footer{text-align:center;color:#7186a7;font-size:.72rem;margin:1rem 0 0}
+.flake{position:fixed;top:-2rem;color:#fff;pointer-events:none;animation:fall linear infinite;z-index:0}
+main{position:relative;z-index:1}
 @keyframes fall{to{transform:translate(2rem,110vh) rotate(360deg)}}
-@media(prefers-reduced-motion:reduce){.flake{display:none}}
-body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.5 system-ui,sans-serif}
-main{max-width:30rem;margin:auto;padding:2rem 1.25rem}
-#code{font:700 clamp(5rem,30vw,9rem)/1 ui-monospace,Menlo,monospace;margin:0}
-h1{font-size:1.4rem;margin:.25rem 0 1rem}
-pre{background:var(--card);padding:1rem;border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.9rem}
-button{width:100%;padding:1rem;font:600 1rem system-ui,sans-serif;border:0;border-radius:8px;background:var(--fg);color:var(--bg)}
-button:focus-visible{outline:3px solid var(--warn)}
-</style></head><body>
+@media(prefers-reduced-motion:reduce){.flake{display:none}button:active{transform:none}}
+</style>
+</head>
+<body>
 <main aria-live="polite">
-<div id="pic" aria-hidden="true" style="font-size:7rem;line-height:1.2;text-align:center"></div>
-<p>GET /api/new-year</p>
-<p id="code"></p><h1 id="name"></h1><pre id="body"></pre>
-<button id="again">Повторить запрос</button>
+  <p class="brand">NEW YEAR REST API <span>v2027</span></p>
+  <div class="endpoint">GET /api/new-year</div>
+  <div id="pic" aria-hidden="true"></div>
+  <p id="code" aria-label="HTTP status code"></p>
+  <h1 id="name"></h1>
+  <p class="request" id="request"></p>
+  <pre id="body"></pre>
+  <button id="again" type="button">Повторить запрос</button>
+  <p class="footer">POWERED BY IT DEPARTMENT · NO WARRANTY</p>
 </main>
 <script>
 const R=[
-[200,"OK","ok",{message:"С Новым 2027 годом!",bugs:0,deadlines:null,salary:"+=30%"}],
-[201,"Created","ok",{created:"новогоднее настроение",owner:"ты"}],
-[204,"No Content","ok",{comment:"Задач на праздники нет. Совсем."}],
-[401,"Unauthorized","err",{error:"Вы не налили владельцу ключа",hint:"Повторите запрос после тоста"}],
-[403,"Forbidden","err",{error:"Деплой 31 декабря запрещён",appeal:"Апелляции принимаются после 11 января"}],
-[404,"Not Found","err",{error:"Мотивация не найдена",last_seen:"в середине декабря"}],
-[418,"I'm a teapot","warn",{error:"Я чайник. Шампанское не варю."}],
-[429,"Too Many Requests","warn",{error:"Превышен лимит оливье","retry-after":"3600"}],
-[500,"Internal Server Error","err",{error:"Сервер ушёл на корпоратив",eta:"когда-нибудь"}],
-[503,"Service Unavailable","warn",{error:"Разработчик переваривает мандарины"}],
-[301,"Moved Permanently","warn",{location:"/диван",note:"До конца праздников"}],
-[402,"Payment Required","err",{error:"Бесплатный период веселья закончился",accept:"мандарины, шоколад"}],
-[408,"Request Timeout","warn",{error:"Тост был слишком длинным"}],
-[409,"Conflict","err",{error:"Merge conflict: оливье против селёдки под шубой",resolve:"Взять обе версии"}],
-[413,"Payload Too Large","warn",{error:"Третья порция не помещается"}],
-[423,"Locked","err",{error:"Прод заморожен до января",hint:"Даже не смотри в его сторону"}],
-[451,"Unavailable For Legal Reasons","err",{error:"Видео с корпоратива удалено по просьбе участников"}],
-[504,"Gateway Timeout","warn",{error:"Дед Мороз застрял в пробке",retry:"31 декабря, 23:59"}],
-[100,"Continue","ok",{message:"Продолжайте, тост отличный"}],
-[202,"Accepted","ok",{message:"Задача принята",eta:"после праздников"}],
-[206,"Partial Content","ok",{message:"Помню только первую половину корпоратива"}],
-[302,"Found","warn",{found:"прошлогодняя мишура",where:"в серверной"}],
-[304,"Not Modified","warn",{message:"Новогодние обещания те же, что в прошлом году"}],
-[400,"Bad Request","err",{error:"«Быстренько поправить» не является техзаданием"}],
-[405,"Method Not Allowed","err",{error:"Метод «и так сойдёт» запрещён"}],
-[410,"Gone","err",{error:"Последний кусок торта",restore:"невозможно"}],
-[415,"Unsupported Media Type","warn",{error:"Голосовые на пять минут не поддерживаются"}],
-[422,"Unprocessable Content","warn",{error:"Не могу распарсить тост после полуночи"}],
-[426,"Upgrade Required","warn",{error:"Обновите свитер с оленями до версии 2027"}],
-[501,"Not Implemented","err",{feature:"Выспаться",status:"в бэклоге"}],
-[507,"Insufficient Storage","err",{error:"В холодильнике нет места",hint:"Удалите старый холодец"}],
-[508,"Loop Detected","err",{error:"Ирония судьбы запущена по третьему кругу"}]
+[200,"OK",{message:"С Новым 2027 годом!",bugs:0,deadlines:null,salary:"+=30%"}],
+[201,"Created",{created:"новогоднее настроение",owner:"ты"}],
+[204,"No Content",{comment:"Задач на праздники нет. Совсем."}],
+[200,"OK — GOD MODE",{status:"success",message:"Доступ к API предоставлен",access_level:"GOD",permissions:["ALL"],responsibility:"YOU",support:null,good_luck:true}],
+[401,"Unauthorized",{error:"Вы не налили владельцу ключа",hint:"Повторите запрос после тоста"}],
+[403,"Forbidden",{error:"Деплой 31 декабря запрещён",appeal:"Апелляции принимаются после 11 января"}],
+[404,"Not Found",{error:"Мотивация не найдена",last_seen:"в середине декабря"}],
+[418,"I'm a teapot",{error:"Я чайник. Шампанское не варю."}],
+[429,"Too Many Requests",{error:"Превышен лимит оливье","retry-after":"3600"}],
+[500,"Internal Server Error",{error:"Сервер ушёл на корпоратив",eta:"когда-нибудь"}],
+[503,"Service Unavailable",{error:"Разработчик переваривает мандарины"}],
+[301,"Moved Permanently",{location:"/диван",note:"До конца праздников"}],
+[402,"Payment Required",{error:"Бесплатный период веселья закончился",accept:"мандарины, шоколад"}],
+[408,"Request Timeout",{error:"Тост был слишком длинным"}],
+[409,"Conflict",{error:"Merge conflict: оливье против селёдки под шубой",resolve:"Взять обе версии"}],
+[413,"Payload Too Large",{error:"Третья порция не помещается"}],
+[423,"Locked",{error:"Прод заморожен до января",hint:"Даже не смотри в его сторону"}],
+[451,"Unavailable For Legal Reasons",{error:"Видео с корпоратива удалено по просьбе участников"}],
+[504,"Gateway Timeout",{error:"Дед Мороз застрял в пробке",retry:"31 декабря, 23:59"}],
+[100,"Continue",{message:"Продолжайте, тост отличный"}],
+[202,"Accepted",{message:"Задача принята",eta:"после праздников"}],
+[206,"Partial Content",{message:"Помню только первую половину корпоратива"}],
+[302,"Found",{found:"прошлогодняя мишура",where:"в серверной"}],
+[304,"Not Modified",{message:"Новогодние обещания те же, что в прошлом году"}],
+[400,"Bad Request",{error:"«Быстренько поправить» не является техзаданием"}],
+[405,"Method Not Allowed",{error:"Метод «и так сойдёт» запрещён"}],
+[410,"Gone",{error:"Последний кусок торта",restore:"невозможно"}],
+[415,"Unsupported Media Type",{error:"Голосовые на пять минут не поддерживаются"}],
+[422,"Unprocessable Content",{error:"Не могу распарсить тост после полуночи"}],
+[426,"Upgrade Required",{error:"Обновите свитер с оленями до версии 2027"}],
+[501,"Not Implemented",{feature:"Выспаться",status:"в бэклоге"}],
+[507,"Insufficient Storage",{error:"В холодильнике нет места",hint:"Удалите старый холодец"}],
+[508,"Loop Detected",{error:"Ирония судьбы запущена по третьему кругу"}]
 ];
-let last=-1,p=-1;
-const P=["🎄","🎅","⛄","🦌","🎁","❄️","🥂","🍊"];
+let last=-1,emojiIndex=-1;
+const EMOJI=["🎄","🎅","⛄","🦌","🎁","❄️","🥂","🍊"];
+const el=id=>document.getElementById(id);
+function requestId(){
+  const chars="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  let suffix="";
+  for(let i=0;i<6;i++)suffix+=chars[Math.floor(Math.random()*chars.length)];
+  return "NY-2027-"+suffix;
+}
+function statusClass(code){
+  if(code>=200&&code<300)return "ok";
+  if(code>=300&&code<400)return "info";
+  if(code>=400&&code<500)return "client";
+  return "server";
+}
 function go(){
-let i;do{i=Math.floor(Math.random()*R.length)}while(i===last);last=i;
-const [c,n,t,b]=R[i],el=id=>document.getElementById(id);
-p=p<0?0:(p+1)%P.length;
-el("pic").textContent=P[p];
-if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&el("pic").animate)el("pic").animate([{transform:"scale(.5) rotate(-12deg)"},{transform:"scale(1)"}],250);
-el("code").textContent=c;el("code").style.color="var(--"+t+")";
-el("name").textContent=n;el("body").textContent=JSON.stringify(b,null,2);
+  let i;
+  do{i=Math.floor(Math.random()*R.length)}while(i===last);
+  last=i;
+  const [code,name,payload]=R[i];
+  emojiIndex=(emojiIndex+1)%EMOJI.length;
+  el("pic").textContent=EMOJI[emojiIndex];
+  const color=statusClass(code);
+  const colorVar={ok:"--ok",info:"--info",client:"--client",server:"--server"}[color];
+  el("code").textContent=code;
+  el("code").style.color="var("+colorVar+")";
+  el("name").textContent=name;
+  el("request").textContent="X-Request-ID: "+requestId();
+  el("body").textContent=JSON.stringify(payload,null,2);
+  if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&el("pic").animate){
+    el("pic").animate([{transform:"scale(.5) rotate(-12deg)"},{transform:"scale(1)"}],250);
+  }
 }
-document.getElementById("again").onclick=go;go();
+el("again").addEventListener("click",go);
+go();
 for(let k=0;k<35;k++){
-const f=document.createElement("span");f.className="flake";f.textContent="❄\uFE0E";f.setAttribute("aria-hidden","true");
-const d=7+Math.random()*8;
-f.style.cssText="left:"+Math.random()*95+"vw;font-size:"+(8+Math.random()*14)+"px;opacity:"+(.3+Math.random()*.6)+";animation-duration:"+d+"s;animation-delay:-"+Math.random()*d+"s";
-document.body.appendChild(f);
+  const flake=document.createElement("span");
+  flake.className="flake";
+  flake.textContent="❄\uFE0E";
+  flake.setAttribute("aria-hidden","true");
+  const duration=7+Math.random()*8;
+  flake.style.cssText="left:"+Math.random()*95+"vw;font-size:"+(8+Math.random()*14)+"px;opacity:"+(.3+Math.random()*.6)+";animation-duration:"+duration+"s;animation-delay:-"+Math.random()*duration+"s";
+  document.body.appendChild(flake);
 }
-</script></body></html>
+</script>
+</body>
+</html>
