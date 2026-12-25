@@ -4,9 +4,10 @@
 <title>Ключ API</title>
 <meta name="claude:search" content="Шуточная страница для NFC-ключа. При открытии показывает случайный новогодний ответ сервера, кнопка повторяет запрос.">
 <style>
-:root{box-sizing:border-box;--bg:#eef2f7;--fg:#14233c;--card:#fff;--ok:#0b7a53;--warn:#96620a;--err:#b3243b;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0f1b30;--fg:#e8eefb;--card:#172742;--ok:#58d6a4;--warn:#f2bd55;--err:#ff7b8f}}
-:root[data-theme=dark]{color-scheme:dark;--bg:#0f1b30;--fg:#e8eefb;--card:#172742;--ok:#58d6a4;--warn:#f2bd55;--err:#ff7b8f}
+:root{box-sizing:border-box;color-scheme:dark;background:#0f1b30;--bg:#0f1b30;--fg:#e8eefb;--card:#172742;--ok:#58d6a4;--warn:#f2bd55;--err:#ff7b8f;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+.flake{position:fixed;top:-2rem;color:#fff;pointer-events:none;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(2rem,110vh) rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.flake{display:none}}
 body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.5 system-ui,sans-serif}
 main{max-width:30rem;margin:auto;padding:2rem 1.25rem}
 #code{font:700 clamp(5rem,30vw,9rem)/1 ui-monospace,Menlo,monospace;margin:0}
@@ -54,4 +55,10 @@ el("code").textContent=c;el("code").style.color="var(--"+t+")";
 el("name").textContent=n;el("body").textContent=JSON.stringify(b,null,2);
 }
 document.getElementById("again").onclick=go;go();
+for(let k=0;k<35;k++){
+const f=document.createElement("span");f.className="flake";f.textContent="❄\uFE0E";f.setAttribute("aria-hidden","true");
+const d=7+Math.random()*8;
+f.style.cssText="left:"+Math.random()*95+"vw;font-size:"+(8+Math.random()*14)+"px;opacity:"+(.3+Math.random()*.6)+";animation-duration:"+d+"s;animation-delay:-"+Math.random()*d+"s";
+document.body.appendChild(f);
+}
 </script></body></html>
