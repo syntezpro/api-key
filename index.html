@@ -16,6 +16,7 @@ button{width:100%;padding:1rem;font:600 1rem system-ui,sans-serif;border:0;borde
 button:focus-visible{outline:3px solid var(--warn)}
 </style></head><body>
 <main aria-live="polite">
+<div id="pic" aria-hidden="true" style="font-size:7rem;line-height:1.2;text-align:center"></div>
 <p>GET /api/new-year</p>
 <p id="code"></p><h1 id="name"></h1><pre id="body"></pre>
 <button id="again">Повторить запрос</button>
@@ -33,10 +34,14 @@ const R=[
 [500,"Internal Server Error","err",{error:"Сервер ушёл на корпоратив",eta:"когда-нибудь"}],
 [503,"Service Unavailable","warn",{error:"Разработчик переваривает мандарины"}]
 ];
-let last=-1;
+let last=-1,p=-1;
+const P=["🎄","🎅","⛄","🦌","🎁","❄️","🥂","🍊"];
 function go(){
 let i;do{i=Math.floor(Math.random()*R.length)}while(i===last);last=i;
 const [c,n,t,b]=R[i],el=id=>document.getElementById(id);
+p=p<0?0:(p+1)%P.length;
+el("pic").textContent=P[p];
+if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&el("pic").animate)el("pic").animate([{transform:"scale(.5) rotate(-12deg)"},{transform:"scale(1)"}],250);
 el("code").textContent=c;el("code").style.color="var(--"+t+")";
 el("name").textContent=n;el("body").textContent=JSON.stringify(b,null,2);
 }
