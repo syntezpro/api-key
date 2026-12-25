@@ -32,7 +32,15 @@ const R=[
 [418,"I'm a teapot","warn",{error:"Я чайник. Шампанское не варю."}],
 [429,"Too Many Requests","warn",{error:"Превышен лимит оливье","retry-after":"3600"}],
 [500,"Internal Server Error","err",{error:"Сервер ушёл на корпоратив",eta:"когда-нибудь"}],
-[503,"Service Unavailable","warn",{error:"Разработчик переваривает мандарины"}]
+[503,"Service Unavailable","warn",{error:"Разработчик переваривает мандарины"}],
+[301,"Moved Permanently","warn",{location:"/диван",note:"До конца праздников"}],
+[402,"Payment Required","err",{error:"Бесплатный период веселья закончился",accept:"мандарины, шоколад"}],
+[408,"Request Timeout","warn",{error:"Тост был слишком длинным"}],
+[409,"Conflict","err",{error:"Merge conflict: оливье против селёдки под шубой",resolve:"Взять обе версии"}],
+[413,"Payload Too Large","warn",{error:"Третья порция не помещается"}],
+[423,"Locked","err",{error:"Прод заморожен до января",hint:"Даже не смотри в его сторону"}],
+[451,"Unavailable For Legal Reasons","err",{error:"Видео с корпоратива удалено по просьбе участников"}],
+[504,"Gateway Timeout","warn",{error:"Дед Мороз застрял в пробке",retry:"31 декабря, 23:59"}]
 ];
 let last=-1,p=-1;
 const P=["🎄","🎅","⛄","🦌","🎁","❄️","🥂","🍊"];
