@@ -17,7 +17,7 @@ body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.5 system-ui,-appl
 main{width:min(100%,32rem);margin:auto;padding:clamp(1.25rem,5vw,2rem) 1.25rem 2rem}
 .brand{font:700 .82rem/1.3 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.11em;color:#9eb2d1;text-align:center;margin:0 0 .35rem}
 .brand span{color:var(--ok)}
-.endpoint{text-align:left;color:#ffffff;font:20px .9rem ui-monospace,SFMono-Regular,Menlo,monospace;margin:.3rem 0 1.25rem}
+.endpoint{text-align:left;color:#ffffff;font:20px ui-monospace,SFMono-Regular,Menlo,monospace;margin:.3rem 0 1.25rem}
 #pic{font-size:clamp(5rem,24vw,7rem);line-height:1.2;text-align:center;margin:.15rem 0}
 #code{font:800 clamp(5rem,28vw,8rem)/1 ui-monospace,SFMono-Regular,Menlo,monospace;text-align:left;margin:.35rem 0 0;letter-spacing:-.06em}
 h1{font-size:1.4rem;line-height:1.25;text-align:left;margin:.35rem 0 1rem}
@@ -37,7 +37,7 @@ main{position:relative;z-index:1}
 <main aria-live="polite">
   <p class="brand">NEW YEAR REST API <span>v2027</span></p>
   <div id="pic" aria-hidden="true"></div>
-  <div class="endpoint">GET /api/new-year</div>
+  <div class="endpoint" id="endpoint">GET /api/new-year</div>
   <p id="code" aria-label="HTTP status code"></p>
   <h1 id="name"></h1>
   <p class="request" id="request"></p>
@@ -79,7 +79,23 @@ const R=[
 [426,"Upgrade Required",{error:"Обновите свитер с оленями до версии 2027"}],
 [501,"Not Implemented",{feature:"Выспаться",status:"в бэклоге"}],
 [507,"Insufficient Storage",{error:"В холодильнике нет места",hint:"Удалите старый холодец"}],
-[508,"Loop Detected",{error:"Ирония судьбы запущена по третьему кругу"}]
+[508,"Loop Detected",{error:"Ирония судьбы запущена по третьему кругу"}],
+[100,"Trying",{message:"Пытаюсь дозвониться до трезвого админа"},"SIP"],
+[180,"Ringing",{message:"Это не телефон, это бубенцы"},"SIP"],
+[183,"Session Progress",{message:"Гудки идут, оливье режется"},"SIP"],
+[200,"OK",{message:"Дед Мороз взял трубку. Говорите желание"},"SIP"],
+[408,"Request Timeout",{error:"Абонент уснул в салате"},"SIP"],
+[480,"Temporarily Unavailable",{error:"Абонент временно в ёлке"},"SIP"],
+[481,"Call/Transaction Does Not Exist",{error:"Какой звонок? Вчера ничего не было"},"SIP"],
+[482,"Loop Detected",{error:"«С Новым годом!» — «И вас!» — «И вас также!»"},"SIP"],
+[483,"Too Many Hops",{error:"Слишком много прыжков вокруг ёлки"},"SIP"],
+[486,"Busy Here",{error:"Занят: рот полон мандаринов"},"SIP"],
+[487,"Request Terminated",{error:"Тост прерван боем курантов"},"SIP"],
+[488,"Not Acceptable Here",{error:"Кодек «караоке в 3 часа ночи» не поддерживается"},"SIP"],
+[491,"Request Pending",{error:"Двое говорят тост одновременно"},"SIP"],
+[600,"Busy Everywhere",{error:"Вся контора на корпоративе"},"SIP"],
+[603,"Decline",{error:"Дежурить 1 января? Отклонено"},"SIP"],
+[604,"Does Not Exist Anywhere",{error:"Свободных такси нет нигде во вселенной"},"SIP"]
 ];
 let last=-1,emojiIndex=-1;
 const EMOJI=["🎄","🎅","⛄","🦌","🎁","❄️","🥂","🍊"];
@@ -91,6 +107,7 @@ function requestId(){
   return "NY-2027-"+suffix;
 }
 function statusClass(code){
+  if(code<200)return "info";
   if(code>=200&&code<300)return "ok";
   if(code>=300&&code<400)return "info";
   if(code>=400&&code<500)return "client";
@@ -100,14 +117,15 @@ function go(){
   let i;
   do{i=Math.floor(Math.random()*R.length)}while(i===last);
   last=i;
-  const [code,name,payload]=R[i];
+  const [code,name,payload,proto]=R[i];
+  el("endpoint").textContent=proto?"INVITE sip:santa@north.pole":"GET /api/new-year";
   emojiIndex=(emojiIndex+1)%EMOJI.length;
   el("pic").textContent=EMOJI[emojiIndex];
   const color=statusClass(code);
   const colorVar={ok:"--ok",info:"--info",client:"--client",server:"--server"}[color];
   el("code").textContent=code;
   el("code").style.color="var("+colorVar+")";
-  el("name").textContent=name;
+  el("name").textContent=(proto?"SIP · ":"")+name;
   el("request").textContent="X-Request-ID: "+requestId();
   el("body").textContent=JSON.stringify(payload,null,2);
   if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&el("pic").animate){
