@@ -41,7 +41,21 @@ const R=[
 [413,"Payload Too Large","warn",{error:"Третья порция не помещается"}],
 [423,"Locked","err",{error:"Прод заморожен до января",hint:"Даже не смотри в его сторону"}],
 [451,"Unavailable For Legal Reasons","err",{error:"Видео с корпоратива удалено по просьбе участников"}],
-[504,"Gateway Timeout","warn",{error:"Дед Мороз застрял в пробке",retry:"31 декабря, 23:59"}]
+[504,"Gateway Timeout","warn",{error:"Дед Мороз застрял в пробке",retry:"31 декабря, 23:59"}],
+[100,"Continue","ok",{message:"Продолжайте, тост отличный"}],
+[202,"Accepted","ok",{message:"Задача принята",eta:"после праздников"}],
+[206,"Partial Content","ok",{message:"Помню только первую половину корпоратива"}],
+[302,"Found","warn",{found:"прошлогодняя мишура",where:"в серверной"}],
+[304,"Not Modified","warn",{message:"Новогодние обещания те же, что в прошлом году"}],
+[400,"Bad Request","err",{error:"«Быстренько поправить» не является техзаданием"}],
+[405,"Method Not Allowed","err",{error:"Метод «и так сойдёт» запрещён"}],
+[410,"Gone","err",{error:"Последний кусок торта",restore:"невозможно"}],
+[415,"Unsupported Media Type","warn",{error:"Голосовые на пять минут не поддерживаются"}],
+[422,"Unprocessable Content","warn",{error:"Не могу распарсить тост после полуночи"}],
+[426,"Upgrade Required","warn",{error:"Обновите свитер с оленями до версии 2027"}],
+[501,"Not Implemented","err",{feature:"Выспаться",status:"в бэклоге"}],
+[507,"Insufficient Storage","err",{error:"В холодильнике нет места",hint:"Удалите старый холодец"}],
+[508,"Loop Detected","err",{error:"Ирония судьбы запущена по третьему кругу"}]
 ];
 let last=-1,p=-1;
 const P=["🎄","🎅","⛄","🦌","🎁","❄️","🥂","🍊"];
