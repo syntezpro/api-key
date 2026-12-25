@@ -17,10 +17,10 @@ body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.5 system-ui,-appl
 main{width:min(100%,32rem);margin:auto;padding:clamp(1.25rem,5vw,2rem) 1.25rem 2rem}
 .brand{font:700 .82rem/1.3 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.11em;color:#9eb2d1;text-align:center;margin:0 0 .35rem}
 .brand span{color:var(--ok)}
-.endpoint{text-align:center;color:#aabbd5;font:500 .9rem ui-monospace,SFMono-Regular,Menlo,monospace;margin:.3rem 0 1.25rem}
+.endpoint{text-align:left;color:#ffffff;font:20px .9rem ui-monospace,SFMono-Regular,Menlo,monospace;margin:.3rem 0 1.25rem}
 #pic{font-size:clamp(5rem,24vw,7rem);line-height:1.2;text-align:center;margin:.15rem 0}
-#code{font:800 clamp(5rem,28vw,8rem)/1 ui-monospace,SFMono-Regular,Menlo,monospace;text-align:center;margin:.35rem 0 0;letter-spacing:-.06em}
-h1{font-size:1.4rem;line-height:1.25;text-align:center;margin:.35rem 0 1rem}
+#code{font:800 clamp(5rem,28vw,8rem)/1 ui-monospace,SFMono-Regular,Menlo,monospace;text-align:left;margin:.35rem 0 0;letter-spacing:-.06em}
+h1{font-size:1.4rem;line-height:1.25;text-align:left;margin:.35rem 0 1rem}
 .request{font: .72rem ui-monospace,SFMono-Regular,Menlo,monospace;color:#8398b8;text-align:center;margin:0 0 .65rem;overflow-wrap:anywhere}
 pre{background:var(--card);border:1px solid #263b5c;padding:1rem;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere;font: .88rem/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;min-height:7rem;margin:0 0 1rem}
 button{width:100%;padding:1rem;font:650 1rem system-ui,sans-serif;border:0;border-radius:10px;background:var(--fg);color:var(--bg);cursor:pointer;touch-action:manipulation}
@@ -36,14 +36,14 @@ main{position:relative;z-index:1}
 <body>
 <main aria-live="polite">
   <p class="brand">NEW YEAR REST API <span>v2027</span></p>
-  <div class="endpoint">GET /api/new-year</div>
   <div id="pic" aria-hidden="true"></div>
+  <div class="endpoint">GET /api/new-year</div>
   <p id="code" aria-label="HTTP status code"></p>
   <h1 id="name"></h1>
   <p class="request" id="request"></p>
   <pre id="body"></pre>
   <button id="again" type="button">Повторить запрос</button>
-  <p class="footer">POWERED BY IT DEPARTMENT · NO WARRANTY</p>
+  <p class="footer">POWERED BY ТиИС · NO WARRANTY</p>
 </main>
 <script>
 const R=[
