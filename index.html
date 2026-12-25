@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ключ API</title>
+<meta name="claude:search" content="Шуточная страница для NFC-ключа. При открытии показывает случайный новогодний ответ сервера, кнопка повторяет запрос.">
+<style>
+:root{box-sizing:border-box;--bg:#eef2f7;--fg:#14233c;--card:#fff;--ok:#0b7a53;--warn:#96620a;--err:#b3243b;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0f1b30;--fg:#e8eefb;--card:#172742;--ok:#58d6a4;--warn:#f2bd55;--err:#ff7b8f}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0f1b30;--fg:#e8eefb;--card:#172742;--ok:#58d6a4;--warn:#f2bd55;--err:#ff7b8f}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.5 system-ui,sans-serif}
+main{max-width:30rem;margin:auto;padding:2rem 1.25rem}
+#code{font:700 clamp(5rem,30vw,9rem)/1 ui-monospace,Menlo,monospace;margin:0}
+h1{font-size:1.4rem;margin:.25rem 0 1rem}
+pre{background:var(--card);padding:1rem;border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.9rem}
+button{width:100%;padding:1rem;font:600 1rem system-ui,sans-serif;border:0;border-radius:8px;background:var(--fg);color:var(--bg)}
+button:focus-visible{outline:3px solid var(--warn)}
+</style></head><body>
+<main aria-live="polite">
+<p>GET /api/new-year</p>
+<p id="code"></p><h1 id="name"></h1><pre id="body"></pre>
+<button id="again">Повторить запрос</button>
+</main>
+<script>
+const R=[
+[200,"OK","ok",{message:"С Новым 2027 годом!",bugs:0,deadlines:null,salary:"+=30%"}],
+[201,"Created","ok",{created:"новогоднее настроение",owner:"ты"}],
+[204,"No Content","ok",{comment:"Задач на праздники нет. Совсем."}],
+[401,"Unauthorized","err",{error:"Вы не налили владельцу ключа",hint:"Повторите запрос после тоста"}],
+[403,"Forbidden","err",{error:"Деплой 31 декабря запрещён",appeal:"Апелляции принимаются после 11 января"}],
+[404,"Not Found","err",{error:"Мотивация не найдена",last_seen:"в середине декабря"}],
+[418,"I'm a teapot","warn",{error:"Я чайник. Шампанское не варю."}],
+[429,"Too Many Requests","warn",{error:"Превышен лимит оливье","retry-after":"3600"}],
+[500,"Internal Server Error","err",{error:"Сервер ушёл на корпоратив",eta:"когда-нибудь"}],
+[503,"Service Unavailable","warn",{error:"Разработчик переваривает мандарины"}]
+];
+let last=-1;
+function go(){
+let i;do{i=Math.floor(Math.random()*R.length)}while(i===last);last=i;
+const [c,n,t,b]=R[i],el=id=>document.getElementById(id);
+el("code").textContent=c;el("code").style.color="var(--"+t+")";
+el("name").textContent=n;el("body").textContent=JSON.stringify(b,null,2);
+}
+document.getElementById("again").onclick=go;go();
+</script></body></html>
